@@ -162,41 +162,6 @@ public class Cadeteria
         }
         return total;
     }
-    
-    public void GenerarInforme()
-    {
-        Console.WriteLine("===================== Informe Final =====================");
-        Console.WriteLine("TOTAL DE ENVIOS");
-        int pedidostotal = pedidos.Count;
-
-        Console.Write($"Total de pedidos es: {pedidostotal}");
-
-        Console.WriteLine("RECAUDACION POR CADETE");
-        foreach (var item in Cadetes)
-        {
-            for (int i = 0; i < Cadetes.Count; i++)
-            {
-                if (item.Id == i)
-                {
-                    int recau = JornalACobrar(i);
-                    Console.WriteLine($"Recaudado de {item.Nombre} es de {recau}");
-                }
-            }
-        }
-
-        int total = 0;
-        foreach (var cadetes in Cadetes)
-        {
-            for (int i = 0; i < Cadetes.Count; i++)
-            {
-                if (cadetes.Id == i)
-                {
-                    total += JornalACobrar(i);
-                }
-            }
-        }
-        Console.WriteLine($"RECAUDACION FINAL ES DE: {total}");
-    }
 
     public int JornalACobrar(int idCadete)
     {
@@ -227,16 +192,9 @@ public class Cadeteria
         }
         return false;
     }
-    
-    public void CambiarEstado(int Nro)
-    {
-        Console.WriteLine("Elija una opcion\n");
-        Console.WriteLine("1- En Camino\n");
-        Console.WriteLine("2- Entregado\n");
-        Console.WriteLine("3- Cancelado\n");
-        string eleccion = Console.ReadLine();
-        int.TryParse(eleccion, out int numero);
 
+    public bool CambiarEstado(int Nro, int numero)
+    {
         switch (numero)
         {
             case 1:
@@ -245,6 +203,7 @@ public class Cadeteria
                     if (pedido.Nro1 == Nro)
                     {
                         pedido.Estado = Estados.EnCamino;
+                        return true;
                     }
                 }
                 break;
@@ -254,6 +213,7 @@ public class Cadeteria
                     if (pedido.Nro1 == Nro)
                     {
                         pedido.Estado = Estados.Entregado;
+                        return true;
                     }
                 }
                 break;
@@ -263,10 +223,12 @@ public class Cadeteria
                     if (pedido.Nro1 == Nro)
                     {
                         pedido.Estado = Estados.Cancelado;
+                        return true;
                     }
                 }
                 break;
         }
+        return false;
     }
 
 }
